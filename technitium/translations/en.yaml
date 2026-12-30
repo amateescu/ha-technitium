@@ -1,0 +1,11 @@
+configuration:
+  DNS_SERVER_DOMAIN:
+    name: Server name
+    description: The name this DNS server uses for itself. Only used on the first start.
+  DNS_SERVER_ADMIN_PASSWORD:
+    name: Admin password
+    description: The password for the "admin" user in the web console. Only used on the first start.
+network:
+  53/udp: DNS (UDP)
+  53/tcp: DNS (TCP)
+  5380/tcp: Web console

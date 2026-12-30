@@ -1,0 +1,45 @@
+name: Technitium DNS Server
+description: DNS server with ad blocking, local zones and a web console
+url: https://github.com/amateescu/ha-technitium
+slug: technitium
+# Also the tag of the Docker image.
+version: "15.6.2"
+image: technitium/dns-server
+arch:
+  - aarch64
+  - amd64
+startup: system
+# The image doesn't have the Home Assistant labels. This setting also passes the
+# options to the container as environment variables.
+legacy: true
+ports:
+  53/udp: 53
+  53/tcp: 53
+  5380/tcp: 5380
+webui: http://[HOST]:[PORT:5380]
+watchdog: http://[HOST]:[PORT:5380]/api/dnsClient/healthCheck
+map:
+  - type: data
+    read_only: false
+    path: /etc/dns
+tmpfs: true
+# Technitium downloads the block lists again when they're missing.
+backup_exclude:
+  - "*/logs"
+  - "*/blocklists"
+# Technitium reads the DNS_SERVER_* variables only on the first start, while
+# /etc/dns doesn't have any settings.
+environment:
+  DNS_SERVER_ENABLE_BLOCKING: "true"
+  DNS_SERVER_BLOCK_LIST_URLS: https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt
+  DNS_SERVER_FORWARDERS: 1.1.1.1,1.0.0.1
+  DNS_SERVER_LOG_FOLDER_PATH: /etc/dns/logs
+  DNS_SERVER_LOG_USING_LOCAL_TIME: "true"
+  DNS_SERVER_LOG_MAX_LOG_FILE_DAYS: "14"
+  DNS_SERVER_STATS_MAX_STAT_FILE_DAYS: "90"
+options:
+  DNS_SERVER_DOMAIN: technitium
+  DNS_SERVER_ADMIN_PASSWORD: null
+schema:
+  DNS_SERVER_DOMAIN: str
+  DNS_SERVER_ADMIN_PASSWORD: password
